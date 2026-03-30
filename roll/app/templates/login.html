@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-xl px-6 py-24">
+    <div class="rounded-[1.5rem] bg-[#FFF5F7] p-10 shadow-[0_20px_45px_rgba(15,23,42,0.08)]">
+        <div class="mb-8 text-center">
+            <p class="text-sm uppercase tracking-[0.35em] text-[#6B7280]">Welcome back</p>
+            <h2 class="mt-3 text-3xl font-semibold text-[#111111]">Login to your account</h2>
+        </div>
+        {% if error_message %}
+            <div class="mb-6 rounded-2xl border border-[#F8D5E0] bg-[#FFF0F4] px-4 py-3 text-sm text-[#C03668]">{{ error_message }}</div>
+        {% endif %}
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+            <div>
+                <label class="text-sm font-medium text-[#111111]">Username</label>
+                <input name="username" value="{{ form.username|default:'' }}" required class="mt-2 w-full rounded-3xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#FF4D8D] focus:ring-4 focus:ring-[#FFE1EC]" />
+            </div>
+            <div>
+                <label class="text-sm font-medium text-[#111111]">Password</label>
+                <input type="password" name="password" required class="mt-2 w-full rounded-3xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#FF4D8D] focus:ring-4 focus:ring-[#FFE1EC]" />
+            </div>
+            <button type="submit" class="w-full rounded-3xl bg-[#FF4D8D] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#E8437A]">Login</button>
+        </form>
+        <p class="mt-6 text-center text-sm text-[#6B7280]">Don’t have an account? <a href="{% url 'register' %}" class="text-[#FF4D8D]">Register now</a></p>
+    </div>
+</section>
+{% endblock %}

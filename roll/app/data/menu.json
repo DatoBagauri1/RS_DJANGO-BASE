@@ -1,0 +1,37 @@
+[
+  {
+    "category": "Rolls",
+    "items": [
+      {
+        "name": "Philadelphia with cream-cheese",
+        "price": 39.00,
+        "description": "Rice, salmon, cream cheese, ginger, wasabi, soy sauce",
+        "image": "https://images.bolt.eu/store/2025/2025-03-25/44bef6c9-6381-42bf-8206-274cd3792424.jpeg"
+      },
+      {
+        "name": "Vegetable Roll",
+        "price": 23.00,
+        "description": "Vegetarian roll with Rice, onion chips, red bell pepper, cucumber, hiyashi, tekuan, ginger, wasabi, soy sauce",
+        "image": "https://images.bolt.eu/store/2025/2025-03-25/93d23c6d-aa72-4475-89d0-a8d547962f6b.jpeg"
+      },
+            {
+        "name": "Baked Salmon Roll",
+        "price": 40.00,
+        "description": "Rice, Cream cheese, Cucumber, Onion chips, Salmon, Chedar, Spice sauce, Unagi sauce,  Soy sauce, Ginger, Wasabi",
+        "image": "https://images.bolt.eu/store/2025/2025-03-10/61de495f-20b7-4d91-95c5-48dcdeed8750.jpeg"
+      },
+            {
+        "name": "Royal Philadelphia",
+        "price": 23.00,
+        "description": "Fried Shrimp, Tuna, Cucumber, Salmon, Cream Cheese, Orange Sauce, Unagi Sauce, Nori, Rice, Soy Sauce, Ginger, Wasabi",
+        "image": "https://images.bolt.eu/store/2025/2025-03-10/a46708a3-77d0-44bc-8d26-0e3851836fa4.jpeg"
+      }
+    ]
+  },
+  {
+    "category": "Pokes",
+    "items": [
+      
+    ]
+  }
+]

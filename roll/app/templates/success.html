@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-3xl px-6 py-20">
+    <div class="rounded-[1.5rem] bg-[#FFF5F7] p-14 text-center shadow-[0_20px_45px_rgba(15,23,42,0.08)]">
+        <div class="mx-auto mb-8 inline-flex h-20 w-20 items-center justify-center rounded-full bg-[#FFF0F4] text-4xl">✅</div>
+        <h2 class="text-4xl font-semibold text-[#111111]">Order confirmed</h2>
+        <p class="mt-4 text-sm leading-7 text-[#6B7280]">Thank you for your purchase. Your sushi order is being prepared and will be delivered soon.</p>
+        <a href="{% url 'home' %}" class="mt-8 inline-flex items-center justify-center rounded-3xl bg-[#FF4D8D] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#E8437A]">Back to menu</a>
+    </div>
+</section>
+{% endblock %}

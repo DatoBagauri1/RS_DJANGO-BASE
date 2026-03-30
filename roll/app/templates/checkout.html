@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-6 py-16">
+    <div class="mb-10">
+        <p class="text-sm uppercase tracking-[0.35em] text-[#6B7280]">Checkout</p>
+        <h2 class="mt-3 text-4xl font-semibold text-[#111111]">Cash on delivery</h2>
+    </div>
+
+    {% if not cart_items %}
+        <div class="rounded-[1.5rem] bg-[#FFF5F7] p-12 text-center shadow-[0_20px_45px_rgba(15,23,42,0.08)]">
+            <h3 class="text-3xl font-semibold text-[#111111]">No items found</h3>
+            <p class="mt-4 text-sm leading-6 text-[#6B7280]">Please add products to your cart before checkout.</p>
+            <a href="{% url 'home' %}" class="mt-6 inline-flex items-center justify-center rounded-3xl bg-[#FF4D8D] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#E8437A]">Browse Menu</a>
+        </div>
+    {% else %}
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_0.7fr]">
+            <div class="rounded-[1.5rem] bg-white p-8 shadow-[0_20px_45px_rgba(15,23,42,0.08)]">
+                <h3 class="text-xl font-semibold text-[#111111]">Delivery details</h3>
+                {% if error_message %}
+                    <div class="mt-5 rounded-2xl bg-[#FFE8EF] p-4 text-sm text-[#C03668]">{{ error_message }}</div>
+                {% endif %}
+                <form method="post" class="mt-8 space-y-5">
+                    {% csrf_token %}
+                    <div>
+                        <label class="text-sm font-medium text-[#111111]">Full name</label>
+                        <input name="full_name" value="{{ form.full_name|default:'' }}" required class="mt-2 w-full rounded-3xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#FF4D8D] focus:ring-4 focus:ring-[#FFE1EC]" />
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-[#111111]">Phone</label>
+                        <input name="phone" value="{{ form.phone|default:'' }}" required class="mt-2 w-full rounded-3xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#FF4D8D] focus:ring-4 focus:ring-[#FFE1EC]" />
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-[#111111]">Address</label>
+                        <textarea name="address" rows="4" required class="mt-2 w-full rounded-3xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#FF4D8D] focus:ring-4 focus:ring-[#FFE1EC]">{{ form.address|default:'' }}</textarea>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-[#111111]">Note</label>
+                        <textarea name="note" rows="3" class="mt-2 w-full rounded-3xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#FF4D8D] focus:ring-4 focus:ring-[#FFE1EC]">{{ form.note|default:'' }}</textarea>
+                    </div>
+                    <button type="submit" class="w-full rounded-3xl bg-[#FF4D8D] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#E8437A]">Place order</button>
+                </form>
+            </div>
+
+            <aside class="rounded-[1.5rem] bg-[#FFF5F7] p-8 shadow-[0_20px_45px_rgba(15,23,42,0.08)]">
+                <h3 class="text-xl font-semibold text-[#111111]">Order summary</h3>
+                <div class="mt-6 space-y-4 text-sm text-[#6B7280]">
+                    {% for item in cart_items %}
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-[#111111]">{{ item.product.name }}</p>
+                                <p>${{ item.product.price }} × {{ item.quantity }}</p>
+                            </div>
+                            <span>${{ item.total_price|floatformat:2 }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="my-6 h-px bg-[#E9E7EA]"></div>
+                <div class="flex items-center justify-between text-sm text-[#6B7280]">
+                    <span>Total</span>
+                    <span class="text-xl font-semibold text-[#111111]">${{ cart_total|floatformat:2 }}</span>
+                </div>
+                <p class="mt-6 text-sm text-[#6B7280]">You will pay with cash when your order arrives.</p>
+            </aside>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sushi Premium{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #FFFFFF;
+            color: #111111;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .text-secondary {
+            color: #6B7280;
+        }
+
+        .bg-secondary {
+            background-color: #FFF5F7;
+        }
+
+        .accent {
+            color: #FF4D8D;
+        }
+
+        .accent-bg {
+            background-color: #FF4D8D;
+        }
+
+        .accent-hover:hover {
+            background-color: #E8437A;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+            border-radius: 1rem;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+    </style>
+</head>
+<body class="bg-white text-[#111111] overflow-x-hidden">
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
+            <a href="{% url 'home' %}" class="flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#FFF0F3] text-xl">🍣</div>
+                <div>
+                    
+                    <h1 class="text-xl font-semibold text-[#111111]">Rolling Sushi</h1>
+                  
+                </div>
+            </a>
+              <div class="flex items-center gap-3">
+                  <a href="https://www.instagram.com/rollingsushi2024?fbclid=IwY2xjawQ2YG9leHRuA2FlbQIxMABicmlkETFJNjA4cFh0c2JubVdEcDgwc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvbDZR1mVaJKXYe1iqZI4gAf5UleB4gvqq4QgUc4NuRW_RUCXJjsdV8xOoei_aem_plhcJJ-Q88GaLWnHmlRw4w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#FF4D8D] bg-[#FFF0F4] px-4 py-2 text-sm font-semibold text-[#FF4D8D] transition hover:bg-[#FF4D8D] hover:text-white">
+                      <span>Instagram</span>
+                  </a>
+                  <a href="https://www.facebook.com/profile.php?id=61569763509411" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#FF4D8D] bg-[#FFF0F4] px-4 py-2 text-sm font-semibold text-[#FF4D8D] transition hover:bg-[#FF4D8D] hover:text-white">
+                      <span>Facebook</span>
+                  </a>
+              </div>
+            <nav class="flex flex-wrap items-center gap-6 text-sm text-[#6B7280]">
+                <a href="{% url 'home' %}" class="transition hover:text-[#111111]">Menu</a>
+                <a href="{% url 'cart' %}" class="transition hover:text-[#111111]">Cart</a>
+                {% if request.user.is_authenticated %}
+                    <span class="text-[#6B7280]">{{ request.user.username }}</span>
+                    <a href="{% url 'logout' %}" class="transition text-[#FF4D8D] hover:text-[#E8437A]">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="transition hover:text-[#111111]">Login</a>
+                    <a href="{% url 'register' %}" class="transition text-[#FF4D8D] hover:text-[#E8437A]">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="pb-16">
+        {% if messages %}
+            <div class="mx-auto max-w-7xl px-6 py-4">
+                {% for message in messages %}
+                    <div class="rounded-2xl border border-[#FFE2EB] bg-[#FFF0F3] px-4 py-3 text-sm text-[#C03668]">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-[#FFF5F7]">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-[#6B7280] md:flex-row md:items-center md:justify-between">
+            <p>© 2026 Sushi Premium. All rights reserved.</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#" class="transition hover:text-[#111111]">Privacy</a>
+                <a href="#" class="transition hover:text-[#111111]">Terms</a>
+                <a href="#" class="transition hover:text-[#111111]">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
